@@ -175,7 +175,7 @@ const translations = {
         invitations: "الدعوات",
         chats: "المحادثات",
         profileSkills: "المهارات في ملفك الشخصي",
-        gettingStarted: "البدء",
+        gettingStarted: "البداية",
         gettingStartedText: "أضف مهارة تستطيع تعليمها أو مهارة ترغب في تعلمها أو كليهما. ويمكنك أيضًا اقتراح مهارة غير موجودة في المكتبة.",
         browseSkills: "تصفح المهارات",
         findMatches: "ابحث عن مطابقات",
