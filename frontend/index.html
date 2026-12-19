@@ -1,0 +1,269 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MasterySwap</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="#" id="brandHome">MasterySwap</a>
+        <div class="top-actions">
+            <button class="small-button" id="themeButton" type="button">Switch theme</button>
+            <button class="small-button hidden" id="logoutButton" type="button">Log out</button>
+        </div>
+    </header>
+
+    <main class="page">
+        <section id="authView" class="auth-layout">
+            <div class="intro">
+                <p class="eyebrow">LEARN TOGETHER</p>
+                <h1>Share what you know.<br>Learn something new.</h1>
+                <p class="muted">MasterySwap helps people find skills to teach and skills they want to learn.</p>
+            </div>
+
+            <div class="panel auth-panel">
+                <div class="tabs">
+                    <button class="tab active" id="loginTab" type="button">Log in</button>
+                    <button class="tab" id="registerTab" type="button">Create account</button>
+                </div>
+
+                <form id="loginForm">
+                    <label for="loginName">Username or email</label>
+                    <input id="loginName" name="username_or_email" autocomplete="username" required>
+
+                    <label for="loginPassword">Password</label>
+                    <input id="loginPassword" name="password" type="password" autocomplete="current-password" required>
+
+                    <button class="primary-button full" type="submit">Log in</button>
+                </form>
+
+                <form id="registerForm" class="hidden">
+                    <label for="regUsername">Username</label>
+                    <input id="regUsername" name="username" minlength="3" maxlength="30" required>
+
+                    <label for="regDisplay">Display name</label>
+                    <input id="regDisplay" name="display_name" maxlength="60" required>
+
+                    <label for="regEmail">Email</label>
+                    <input id="regEmail" name="email" type="email" required>
+
+                    <label for="regPassword">Password</label>
+                    <input id="regPassword" name="password" type="password" minlength="10" required>
+
+                    <button class="primary-button full" type="submit">Create account</button>
+                </form>
+
+                <p id="authMessage" class="message" role="status"></p>
+            </div>
+
+            <section class="auth-features" aria-labelledby="featuresTitle">
+                <div class="features-heading">
+                    <p class="eyebrow">A SIMPLE WAY TO GROW</p>
+                    <h2 id="featuresTitle">Learn more by sharing what you know.</h2>
+                    <p class="muted">A place to connect, exchange knowledge, and keep improving together.</p>
+                </div>
+
+                <div class="feature-grid">
+                    <article class="feature-card">
+                        <span class="feature-number">01</span>
+                        <h3>Find your people</h3>
+                        <p class="muted">Discover members who can teach the skills you want to learn.</p>
+                    </article>
+
+                    <article class="feature-card">
+                        <span class="feature-number">02</span>
+                        <h3>Share your knowledge</h3>
+                        <p class="muted">Add skills you can teach and connect with people who want to learn them.</p>
+                    </article>
+
+                    <article class="feature-card">
+                        <span class="feature-number">03</span>
+                        <h3>Learn together</h3>
+                        <p class="muted">Use matches and private chats to start learning with other members.</p>
+                    </article>
+                </div>
+            </section>
+        </section>
+
+        <section id="appView" class="hidden">
+            <div class="welcome-row">
+                <div>
+                    <p class="eyebrow">YOUR SPACE</p>
+                    <h1 id="welcomeTitle">Welcome</h1>
+                    <p class="muted">Manage your skills and find new things to learn.</p>
+                </div>
+            </div>
+
+            <nav class="nav-tabs">
+                <button class="nav-button active" data-page="overview" type="button">Overview</button>
+                <button class="nav-button" data-page="skills" type="button">My skills</button>
+                <button class="nav-button" data-page="library" type="button">Skill library</button>
+                <button class="nav-button" data-page="matches" type="button">Matches</button>
+                <button class="nav-button" data-page="invitations" type="button">Invitations</button>
+                <button class="nav-button" data-page="chats" type="button">Chats</button>
+            </nav>
+
+            <section id="overviewPage" class="content-page">
+                <div class="stat-grid">
+                    <article class="panel stat-card">
+                        <p class="muted">Skills on your profile</p>
+                        <strong id="skillCount">0</strong>
+                    </article>
+                </div>
+
+                <article class="panel">
+                    <h2>Getting started</h2>
+                    <p class="muted">Add a skill you can teach, a skill you want to learn, or both. You can also suggest a skill that is missing from the library.</p>
+                    <button class="primary-button" data-go="library" type="button">Browse skills</button>
+                    <button class="secondary-button" data-go="matches" type="button">Find matches</button>
+                </article>
+
+                <article id="adminPanel" class="panel hidden">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Admin Panel</h2>
+                            <p class="muted">Review skill suggestions from users.</p>
+                        </div>
+                        <button class="secondary-button" id="refreshSuggestions" type="button">Refresh</button>
+                    </div>
+
+                    <p id="adminMessage" class="message" role="status"></p>
+                    <div id="adminSuggestions" class="skill-list">
+                        <p class="empty">Loading suggestions...</p>
+                    </div>
+                </article>
+            </section>
+
+            <section id="skillsPage" class="content-page hidden">
+                <div class="section-heading">
+                    <div>
+                        <h2>My skills</h2>
+                        <p class="muted">Skills currently connected to your account.</p>
+                    </div>
+                    <button class="primary-button" data-go="library" type="button">Add a skill</button>
+                </div>
+
+                <div id="mySkills" class="skill-list"></div>
+            </section>
+
+            <section id="libraryPage" class="content-page hidden">
+                <div class="section-heading">
+                    <div>
+                        <h2>Skill library</h2>
+                        <p class="muted">Choose a skill to add to your profile.</p>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="search-row">
+                        <input id="skillSearch" placeholder="Search skills or categories">
+                        <button class="secondary-button" id="searchButton" type="button">Search</button>
+                    </div>
+
+                    <div id="skillLibrary" class="library-list"></div>
+                </div>
+
+                <div class="panel suggestion-panel">
+                    <h3>Can't find a skill?</h3>
+                    <p class="muted">Suggest it for review. If approved, it will be added to the shared library.</p>
+
+                    <form id="suggestForm" class="suggest-form">
+                        <div>
+                            <label for="suggestName">Skill name</label>
+                            <input id="suggestName" maxlength="60" required>
+                        </div>
+
+                        <div>
+                            <label for="suggestCategory">Category</label>
+                            <input id="suggestCategory" maxlength="40" placeholder="Technology, Arts, Languages..." required>
+                        </div>
+
+                        <button class="primary-button" type="submit">Send suggestion</button>
+                    </form>
+                </div>
+            </section>
+
+            <section id="matchesPage" class="content-page hidden">
+                <div class="section-heading">
+                    <div>
+                        <h2>Your matches</h2>
+                        <p class="muted">Find people who can teach what you want to learn.</p>
+                    </div>
+                    <button class="secondary-button" id="refreshMatches" type="button">Refresh</button>
+                </div>
+
+                <p id="matchesMessage" class="message" role="status"></p>
+                <div id="matchesList" class="skill-list">
+                    <p class="empty">Open this page to find matches.</p>
+                </div>
+            </section>
+
+            <section id="invitationsPage" class="content-page hidden">
+                <div class="section-heading">
+                    <div>
+                        <h2>Invitations</h2>
+                        <p class="muted">Review requests to learn together.</p>
+                    </div>
+                    <button class="secondary-button" id="refreshInvitations" type="button">Refresh</button>
+                </div>
+
+                <div class="panel">
+                    <h3>Received</h3>
+                    <div id="incomingInvitations" class="skill-list">
+                        <p class="empty">Open this page to load invitations.</p>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h3>Sent</h3>
+                    <div id="outgoingInvitations" class="skill-list">
+                        <p class="empty">Open this page to load invitations.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="chatsPage" class="content-page hidden">
+                <div class="section-heading">
+                    <div>
+                        <h2>Your chats</h2>
+                        <p class="muted">Talk with people who accepted your invitation.</p>
+                    </div>
+                    <button class="secondary-button" id="refreshChats" type="button">Refresh</button>
+                </div>
+
+                <div class="chat-layout">
+                    <div class="panel chat-list-panel">
+                        <h3>Conversations</h3>
+                        <div id="chatList" class="skill-list">
+                            <p class="empty">Open this page to load chats.</p>
+                        </div>
+                    </div>
+
+                    <div class="panel chat-window">
+                        <div id="chatHeader">
+                            <h3>Select a conversation</h3>
+                            <p class="muted">Your messages will appear here.</p>
+                        </div>
+
+                        <div id="chatMessages" class="chat-messages">
+                            <p class="empty">Choose a chat to view messages.</p>
+                        </div>
+
+                        <form id="chatForm" class="chat-form">
+                            <input id="chatInput" maxlength="2000" placeholder="Write a message..." disabled required>
+                            <button class="primary-button" id="sendChatButton" type="submit" disabled>Send</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <p id="appMessage" class="message" role="status"></p>
+        </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
