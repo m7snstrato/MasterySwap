@@ -79,7 +79,7 @@ def initialize_database():
             password_salt TEXT NOT NULL,
             display_name TEXT NOT NULL,
             bio TEXT DEFAULT '',
-            profile_visibility TEXT DEFAULT 'private'
+            profile_visibility TEXT DEFAULT 'members'
                 CHECK(profile_visibility IN ('private', 'members')),
             is_active INTEGER DEFAULT 1,
             created_at TEXT NOT NULL,
@@ -314,6 +314,11 @@ def initialize_database():
 
         """)
 
+        conn.execute("""
+            UPDATE users
+            SET profile_visibility = 'members'
+        """)
+
         columns = [
             row["name"]
             for row in conn.execute(
@@ -352,6 +357,7 @@ def add_starter_skills():
     with get_connection() as conn:
         for name, category in starter_skills:
             add_skill_to_database(conn, name, category)
+
 
 def hash_password(password):
     if not isinstance(password, str) or not 10 <= len(password) <= 128:
@@ -755,6 +761,7 @@ def reject_skill_suggestion(suggestion_id, reviewer_id=None):
 
         return cursor.rowcount > 0
 
+
 def get_smart_matches(user_id, limit=20):
     with get_connection() as conn:
         current_user = conn.execute("""
@@ -799,7 +806,6 @@ def get_smart_matches(user_id, limit=20):
             FROM users
             WHERE users.user_id != ?
             AND users.is_active = 1
-            AND users.profile_visibility = 'members'
             AND users.user_id NOT IN (
                 SELECT blocked_id
                 FROM blocked_users
@@ -964,11 +970,10 @@ def send_chat_invitation(sender_id, recipient_id, message=""):
             FROM users
             WHERE user_id = ?
             AND is_active = 1
-            AND profile_visibility = 'members'
         """, (recipient_id,)).fetchone()
 
         if recipient is None:
-            raise ValueError("User not found or profile is private.")
+            raise ValueError("User not found.")
 
         blocked = conn.execute("""
             SELECT 1 FROM blocked_users
