@@ -1,5 +1,5 @@
 
-const API = "/api";
+const API = "https://masteryswap.onrender.com";
 
 let currentUser = null;
 let token = sessionStorage.getItem("masteryswap_token");
