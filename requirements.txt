@@ -1,2 +1,3 @@
 fastapi
-uvicornx
+uvicorn
+psycopg[binary]
