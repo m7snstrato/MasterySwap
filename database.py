@@ -1104,7 +1104,16 @@ def get_user_chats(user_id):
                 END
             WHERE (c.user_one_id = %s OR c.user_two_id = %s)
             AND u.is_active = 1
-            ORDER BY COALESCE(last_message_at, c.created_at) DESC
+            ORDER BY COALESCE(
+                (
+                    SELECT m.created_at
+                    FROM chat_messages m
+                    WHERE m.conversation_id = c.conversation_id
+                    ORDER BY m.message_id DESC
+                    LIMIT 1
+                ),
+                c.created_at
+            ) DESC
         """, (user_id, user_id, user_id)).fetchall()
 
         return [dict(row) for row in rows]
