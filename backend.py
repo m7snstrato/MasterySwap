@@ -192,12 +192,6 @@ def get_user_skills(
     user_id: int,
     user=Depends(get_current_user)
 ):
-    if user_id != user["user_id"]:
-        raise HTTPException(
-            status_code=403,
-            detail="You can only view your own skills."
-        )
-
     try:
         skills = database.get_user_skills(user_id)
         return {"skills": skills}
@@ -293,7 +287,6 @@ def reject_suggestion(
     return {"message": "Skill suggestion rejected."}
 
 
-# send invitation
 @app.post("/invitations")
 def send_invitation(
     data: InvitationData,
@@ -315,7 +308,6 @@ def send_invitation(
         raise HTTPException(status_code=400, detail=str(error))
 
 
-# view invitations
 @app.get("/invitations")
 def get_invitations(
     direction: str = Query(default="incoming"),
@@ -333,7 +325,6 @@ def get_invitations(
         raise HTTPException(status_code=400, detail=str(error))
 
 
-# accept invitation
 @app.post("/invitations/{invitation_id}/accept")
 def accept_invitation(
     invitation_id: int,
@@ -354,7 +345,6 @@ def accept_invitation(
         raise HTTPException(status_code=400, detail=str(error))
 
 
-# decline invitation
 @app.post("/invitations/{invitation_id}/decline")
 def decline_invitation(
     invitation_id: int,
@@ -374,7 +364,6 @@ def decline_invitation(
     return {"message": "Invitation declined."}
 
 
-# view chats
 @app.get("/chats")
 def get_chats(user=Depends(get_current_user)):
     return {
@@ -382,7 +371,6 @@ def get_chats(user=Depends(get_current_user)):
     }
 
 
-# view messages
 @app.get("/chats/{conversation_id}/messages")
 def get_messages(
     conversation_id: int,
@@ -400,7 +388,6 @@ def get_messages(
         raise HTTPException(status_code=404, detail=str(error))
 
 
-# send message
 @app.post("/chats/{conversation_id}/messages")
 def send_message(
     conversation_id: int,
