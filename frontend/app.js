@@ -1,5 +1,8 @@
 
-const API = "https://masteryswap.onrender.com";
+const API = window.location.hostname === "127.0.0.1" ||
+            window.location.hostname === "localhost"
+    ? "/api"
+    : "https://masteryswap.onrender.com";
 
 let currentUser = null;
 let token = sessionStorage.getItem("masteryswap_token");
